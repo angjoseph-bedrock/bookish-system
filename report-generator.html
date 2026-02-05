@@ -325,8 +325,16 @@
                     <input type="file" id="fileInput" accept=".csv">
                 </div>
 
+                <div style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="noHeaderRow" style="width: 20px; height: 20px;">
+                        <span><strong>My CSV has no header row</strong> (first row is data, not column names)</span>
+                    </label>
+                </div>
+
                 <div class="mapping-section" id="mappingSection">
                     <h4 style="margin-bottom: 15px; color: #2c3e50;">Map Your Columns</h4>
+                    <p id="detectedColumns" style="margin-bottom: 15px; padding: 10px; background: #e8f4f8; border-radius: 6px; font-size: 0.9rem;"></p>
                     <div class="mapping-grid" id="mappingGrid"></div>
                 </div>
 
@@ -391,6 +399,10 @@
         const generateBtn = document.getElementById('generateBtn');
         const successMessage = document.getElementById('successMessage');
 
+        // Store raw CSV for re-parsing
+        let rawCSVText = '';
+        let rawCSVName = '';
+
         // Events
         uploadArea.addEventListener('click', () => fileInput.click());
         uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
@@ -403,9 +415,18 @@
         fileInput.addEventListener('change', (e) => { if (e.target.files[0]) processFile(e.target.files[0]); });
         generateBtn.addEventListener('click', generateReport);
 
+        // Re-parse when checkbox changes
+        document.getElementById('noHeaderRow').addEventListener('change', () => {
+            if (rawCSVText) parseCSV(rawCSVText, rawCSVName);
+        });
+
         function processFile(file) {
             const reader = new FileReader();
-            reader.onload = (e) => parseCSV(e.target.result, file.name);
+            reader.onload = (e) => {
+                rawCSVText = e.target.result;
+                rawCSVName = file.name;
+                parseCSV(rawCSVText, rawCSVName);
+            };
             reader.readAsText(file);
         }
 
@@ -415,16 +436,27 @@
             text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n'); // Normalize line endings
 
             const lines = text.split('\n').filter(l => l.trim());
+            const noHeaderRow = document.getElementById('noHeaderRow').checked;
 
-            // Parse headers and filter out empty ones
-            let rawHeaders = parseCSVLine(lines[0]);
-            headers = rawHeaders.map(h => h.trim()).filter(h => h.length > 0);
+            let dataStartRow = 0;
+
+            if (noHeaderRow) {
+                // No headers - create column names based on position: Column A, B, C, etc.
+                const firstRow = parseCSVLine(lines[0]);
+                headers = firstRow.map((_, idx) => `Column ${String.fromCharCode(65 + idx)}`);
+                dataStartRow = 0; // First row is data
+            } else {
+                // Parse headers from first row
+                let rawHeaders = parseCSVLine(lines[0]);
+                headers = rawHeaders.map(h => h.trim()).filter(h => h.length > 0);
+                dataStartRow = 1; // Skip header row
+            }
 
             // Show detected columns to user
             console.log('Detected columns:', headers);
 
             csvData = [];
-            for (let i = 1; i < lines.length; i++) {
+            for (let i = dataStartRow; i < lines.length; i++) {
                 const vals = parseCSVLine(lines[i]);
                 const row = {};
                 headers.forEach((h, idx) => {
@@ -433,8 +465,11 @@
                 csvData.push(row);
             }
 
-            fileName.textContent = `${name} (${csvData.length} rows, ${headers.length} columns: ${headers.join(', ')})`;
+            fileName.textContent = `${name} (${csvData.length} rows)`;
             uploadArea.classList.add('has-file');
+
+            // Show detected columns in the UI
+            document.getElementById('detectedColumns').innerHTML = `<strong>Detected ${headers.length} columns:</strong> ${headers.join(', ')}`;
 
             autoDetectMappings();
             showMappingUI();
