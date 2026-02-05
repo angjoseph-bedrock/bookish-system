@@ -1,24 +1,21 @@
-Date,Property Address,Unit,Tenant Name,Description,Income,Expense
-01/01/2026,123 Main Street,1A,Johnson Michael,Rent Payment,1250.00,
-01/01/2026,123 Main Street,1B,Williams Sarah,Rent Payment,1150.00,
-01/01/2026,123 Main Street,2A,Garcia Maria,Rent Payment,1300.00,
-01/01/2026,123 Main Street,2B,Brown David,Rent Payment,1200.00,
-01/01/2026,456 Oak Avenue,101,Martinez Jose,Rent Payment,1450.00,
-01/01/2026,456 Oak Avenue,102,Anderson Lisa,Rent Payment,1450.00,
-01/01/2026,456 Oak Avenue,103,Taylor James,Rent Payment,1500.00,
-01/01/2026,789 Pine Road,A,Thompson Robert,Rent Payment,950.00,
-01/01/2026,789 Pine Road,B,White Jennifer,Rent Payment,975.00,
-01/03/2026,123 Main Street,,Management,Management Fee - January,,425.00
-01/05/2026,456 Oak Avenue,101,Martinez Jose,Late Fee Charged,75.00,
-01/07/2026,123 Main Street,2B,Brown David,Plumbing Repair - Leaky Faucet,,185.00
-01/10/2026,456 Oak Avenue,,Maintenance,HVAC Filter Replacement - All Units,,220.00
-01/12/2026,789 Pine Road,A,Thompson Robert,Appliance Repair - Refrigerator,,350.00
-01/15/2026,456 Oak Avenue,,Management,Management Fee - January,,330.00
-01/15/2026,789 Pine Road,,Management,Management Fee - January,,145.00
-01/18/2026,123 Main Street,1A,Johnson Michael,Parking Fee,50.00,
-01/20/2026,123 Main Street,,Insurance,Property Insurance - Monthly,,275.00
-01/22/2026,456 Oak Avenue,103,Taylor James,Pet Deposit,300.00,
-01/25/2026,789 Pine Road,B,White Jennifer,Carpet Cleaning - Move Prep,,125.00
-01/28/2026,123 Main Street,2A,Garcia Maria,Late Payment - Collected 01/15,0.00,
-01/30/2026,456 Oak Avenue,,Utilities,Water Bill - Common Areas,,95.00
-01/31/2026,789 Pine Road,,Landscaping,Snow Removal - January,,150.00
+Date,Unit,Vendor,Comment,Deposit,Payment,Balance
+01/01/2026,101-A,Johnson Michael,Rent Payment,1250.00,,1250.00
+01/01/2026,101-B,Williams Sarah,Rent Payment,1150.00,,2400.00
+01/01/2026,102-A,Garcia Maria,Rent Payment,1300.00,,3700.00
+01/01/2026,102-B,Brown David,Rent Payment,1200.00,,4900.00
+01/02/2026,103,Martinez Jose,Rent Payment,1450.00,,6350.00
+01/02/2026,104,Anderson Lisa,Rent Payment,1450.00,,7800.00
+01/02/2026,105,Taylor James,Rent Payment,1500.00,,9300.00
+01/03/2026,201,Thompson Robert,Rent Payment,950.00,,10250.00
+01/03/2026,202,White Jennifer,Rent Payment,975.00,,11225.00
+01/05/2026,,ABC Management,Management Fee - January,,425.00,10800.00
+01/07/2026,102-B,Ace Plumbing,Plumbing Repair - Leaky Faucet,,185.00,10615.00
+01/10/2026,,HVAC Services,HVAC Filter Replacement - All Units,,220.00,10395.00
+01/12/2026,201,Appliance Depot,Refrigerator Repair,,350.00,10045.00
+01/15/2026,103,Martinez Jose,Late Fee,75.00,,10120.00
+01/18/2026,101-A,Johnson Michael,Parking Fee,50.00,,10170.00
+01/20/2026,,State Farm,Property Insurance - Monthly,,275.00,9895.00
+01/22/2026,105,Taylor James,Pet Deposit,300.00,,10195.00
+01/25/2026,202,CleanPro Services,Carpet Cleaning,,125.00,10070.00
+01/30/2026,,City Water,Water Bill - Common Areas,,95.00,9975.00
+01/31/2026,,Snow Removal Inc,Snow Removal - January,,150.00,9825.00

@@ -369,15 +369,16 @@
         let headers = [];
         let columnMapping = {};
 
-        // Required fields
+        // Required fields - updated for Rent Manager format
         const fields = [
             { key: 'date', label: 'Date', keywords: ['date', 'trans', 'posted'] },
-            { key: 'property', label: 'Property', keywords: ['property', 'address', 'location', 'building'] },
-            { key: 'unit', label: 'Unit', keywords: ['unit', 'apt', 'apartment', 'suite'] },
-            { key: 'tenant', label: 'Tenant', keywords: ['tenant', 'resident', 'name', 'customer'] },
-            { key: 'description', label: 'Description', keywords: ['description', 'desc', 'memo', 'type', 'category'] },
-            { key: 'income', label: 'Income', keywords: ['income', 'credit', 'receipt', 'received', 'rent'] },
-            { key: 'expense', label: 'Expense', keywords: ['expense', 'debit', 'charge', 'cost', 'paid'] }
+            { key: 'property', label: 'Property/Address', keywords: ['property', 'address', 'location', 'building', 'prop'] },
+            { key: 'unit', label: 'Unit', keywords: ['unit', 'apt', 'apartment', 'suite', 'space'] },
+            { key: 'tenant', label: 'Tenant/Vendor', keywords: ['tenant', 'resident', 'name', 'customer', 'vendor', 'payee', 'payer'] },
+            { key: 'description', label: 'Description/Comment', keywords: ['description', 'desc', 'memo', 'type', 'category', 'comment', 'note', 'remarks'] },
+            { key: 'income', label: 'Income/Deposit', keywords: ['income', 'credit', 'receipt', 'received', 'rent', 'deposit', 'deposits', 'receipts'] },
+            { key: 'expense', label: 'Expense/Payment', keywords: ['expense', 'debit', 'charge', 'cost', 'paid', 'payment', 'payments', 'disbursement'] },
+            { key: 'balance', label: 'Balance (optional)', keywords: ['balance', 'running', 'total'] }
         ];
 
         // Elements
