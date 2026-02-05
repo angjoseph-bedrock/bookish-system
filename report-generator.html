@@ -410,19 +410,30 @@
         }
 
         function parseCSV(text, name) {
+            // Clean up the text - remove BOM, normalize line endings
+            text = text.replace(/^\uFEFF/, ''); // Remove BOM
+            text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n'); // Normalize line endings
+
             const lines = text.split('\n').filter(l => l.trim());
-            headers = parseCSVLine(lines[0]);
+
+            // Parse headers and filter out empty ones
+            let rawHeaders = parseCSVLine(lines[0]);
+            headers = rawHeaders.map(h => h.trim()).filter(h => h.length > 0);
+
+            // Show detected columns to user
+            console.log('Detected columns:', headers);
+
             csvData = [];
             for (let i = 1; i < lines.length; i++) {
                 const vals = parseCSVLine(lines[i]);
-                if (vals.length === headers.length) {
-                    const row = {};
-                    headers.forEach((h, idx) => row[h] = vals[idx]);
-                    csvData.push(row);
-                }
+                const row = {};
+                headers.forEach((h, idx) => {
+                    row[h] = vals[idx] ? vals[idx].trim() : '';
+                });
+                csvData.push(row);
             }
 
-            fileName.textContent = `${name} (${csvData.length} rows)`;
+            fileName.textContent = `${name} (${csvData.length} rows, ${headers.length} columns: ${headers.join(', ')})`;
             uploadArea.classList.add('has-file');
 
             autoDetectMappings();
@@ -453,12 +464,15 @@
         }
 
         function showMappingUI() {
+            // Only show non-empty headers in dropdowns
+            const validHeaders = headers.filter(h => h && h.trim().length > 0);
+
             mappingGrid.innerHTML = fields.map(field => `
                 <div class="mapping-item">
                     <label>${field.label}</label>
                     <select id="map_${field.key}" onchange="updateMapping('${field.key}', this.value)">
                         <option value="">-- Select --</option>
-                        ${headers.map(h => `<option value="${h}" ${columnMapping[field.key] === h ? 'selected' : ''}>${h}</option>`).join('')}
+                        ${validHeaders.map(h => `<option value="${h}" ${columnMapping[field.key] === h ? 'selected' : ''}>${h}</option>`).join('')}
                     </select>
                 </div>
             `).join('');
