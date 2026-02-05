@@ -369,16 +369,15 @@
         let headers = [];
         let columnMapping = {};
 
-        // Required fields - updated for Rent Manager format
+        // Required fields - matches Rent Manager: Date, Unit, vendor, comment, deposit, payment, balance
         const fields = [
-            { key: 'date', label: 'Date', keywords: ['date', 'trans', 'posted'] },
-            { key: 'property', label: 'Property/Address', keywords: ['property', 'address', 'location', 'building', 'prop'] },
-            { key: 'unit', label: 'Unit', keywords: ['unit', 'apt', 'apartment', 'suite', 'space'] },
-            { key: 'tenant', label: 'Tenant/Vendor', keywords: ['tenant', 'resident', 'name', 'customer', 'vendor', 'payee', 'payer'] },
-            { key: 'description', label: 'Description/Comment', keywords: ['description', 'desc', 'memo', 'type', 'category', 'comment', 'note', 'remarks'] },
-            { key: 'income', label: 'Income/Deposit', keywords: ['income', 'credit', 'receipt', 'received', 'rent', 'deposit', 'deposits', 'receipts'] },
-            { key: 'expense', label: 'Expense/Payment', keywords: ['expense', 'debit', 'charge', 'cost', 'paid', 'payment', 'payments', 'disbursement'] },
-            { key: 'balance', label: 'Balance (optional)', keywords: ['balance', 'running', 'total'] }
+            { key: 'date', label: 'Date', keywords: ['date'] },
+            { key: 'unit', label: 'Unit', keywords: ['unit'] },
+            { key: 'tenant', label: 'Vendor (tenant/payee)', keywords: ['vendor'] },
+            { key: 'description', label: 'Comment (description)', keywords: ['comment'] },
+            { key: 'income', label: 'Deposit (income)', keywords: ['deposit'] },
+            { key: 'expense', label: 'Payment (expense)', keywords: ['payment'] },
+            { key: 'balance', label: 'Balance', keywords: ['balance'] }
         ];
 
         // Elements
@@ -474,7 +473,7 @@
         }
 
         function updatePreview() {
-            let totalIncome = 0, totalExpense = 0, properties = new Set();
+            let totalIncome = 0, totalExpense = 0, units = new Set();
 
             csvData.forEach(row => {
                 if (columnMapping.income && row[columnMapping.income]) {
@@ -483,16 +482,16 @@
                 if (columnMapping.expense && row[columnMapping.expense]) {
                     totalExpense += Math.abs(parseFloat(row[columnMapping.expense].replace(/[$,()]/g, '')) || 0);
                 }
-                if (columnMapping.property && row[columnMapping.property]) {
-                    properties.add(row[columnMapping.property]);
+                if (columnMapping.unit && row[columnMapping.unit]) {
+                    units.add(row[columnMapping.unit]);
                 }
             });
 
             previewStats.innerHTML = `
                 <div class="preview-stat"><div class="value">${csvData.length}</div><div class="label">Line Items</div></div>
-                <div class="preview-stat"><div class="value">${properties.size}</div><div class="label">Properties</div></div>
-                <div class="preview-stat"><div class="value">$${totalIncome.toLocaleString()}</div><div class="label">Total Income</div></div>
-                <div class="preview-stat"><div class="value">$${totalExpense.toLocaleString()}</div><div class="label">Total Expenses</div></div>
+                <div class="preview-stat"><div class="value">${units.size}</div><div class="label">Units</div></div>
+                <div class="preview-stat"><div class="value">$${totalIncome.toLocaleString()}</div><div class="label">Total Deposits</div></div>
+                <div class="preview-stat"><div class="value">$${totalExpense.toLocaleString()}</div><div class="label">Total Payments</div></div>
             `;
             previewSection.classList.add('active');
         }
@@ -530,12 +529,11 @@
 
         function processData() {
             let totalIncome = 0, totalExpenses = 0;
-            const properties = {};
+            const units = {};
             const lineItems = [];
 
             csvData.forEach(row => {
-                const property = row[columnMapping.property] || 'Unknown Property';
-                const unit = row[columnMapping.unit] || '';
+                const unit = row[columnMapping.unit] || 'General/Common';
                 const tenant = row[columnMapping.tenant] || '';
                 const description = row[columnMapping.description] || '';
                 const date = row[columnMapping.date] || '';
@@ -551,18 +549,18 @@
                 totalIncome += income;
                 totalExpenses += expense;
 
-                if (!properties[property]) {
-                    properties[property] = { address: property, units: new Set(), income: 0, expenses: 0, items: [] };
+                if (!units[unit]) {
+                    units[unit] = { address: unit, units: new Set(), tenants: new Set(), income: 0, expenses: 0, items: [] };
                 }
-                properties[property].income += income;
-                properties[property].expenses += expense;
-                if (unit) properties[property].units.add(unit);
-                properties[property].items.push({ date, unit, tenant, description, income, expense });
+                units[unit].income += income;
+                units[unit].expenses += expense;
+                if (tenant) units[unit].tenants.add(tenant);
+                units[unit].items.push({ date, unit, tenant, description, income, expense });
 
-                lineItems.push({ date, property, unit, tenant, description, income, expense });
+                lineItems.push({ date, property: unit, unit, tenant, description, income, expense });
             });
 
-            return { totalIncome, totalExpenses, netAmount: totalIncome - totalExpenses, properties, lineItems };
+            return { totalIncome, totalExpenses, netAmount: totalIncome - totalExpenses, properties: units, lineItems };
         }
 
         function generateStandaloneHTML(ownerName, period, data) {

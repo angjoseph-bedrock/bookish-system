@@ -1,4 +1,4 @@
-Date,Unit,Vendor,Comment,Deposit,Payment,Balance
+Date,Unit,vendor,comment,deposit,payment,balance
 01/01/2026,101-A,Johnson Michael,Rent Payment,1250.00,,1250.00
 01/01/2026,101-B,Williams Sarah,Rent Payment,1150.00,,2400.00
 01/01/2026,102-A,Garcia Maria,Rent Payment,1300.00,,3700.00
@@ -10,12 +10,12 @@ Date,Unit,Vendor,Comment,Deposit,Payment,Balance
 01/03/2026,202,White Jennifer,Rent Payment,975.00,,11225.00
 01/05/2026,,ABC Management,Management Fee - January,,425.00,10800.00
 01/07/2026,102-B,Ace Plumbing,Plumbing Repair - Leaky Faucet,,185.00,10615.00
-01/10/2026,,HVAC Services,HVAC Filter Replacement - All Units,,220.00,10395.00
+01/10/2026,,HVAC Services,HVAC Filter Replacement,,220.00,10395.00
 01/12/2026,201,Appliance Depot,Refrigerator Repair,,350.00,10045.00
 01/15/2026,103,Martinez Jose,Late Fee,75.00,,10120.00
 01/18/2026,101-A,Johnson Michael,Parking Fee,50.00,,10170.00
-01/20/2026,,State Farm,Property Insurance - Monthly,,275.00,9895.00
+01/20/2026,,State Farm,Property Insurance,,275.00,9895.00
 01/22/2026,105,Taylor James,Pet Deposit,300.00,,10195.00
 01/25/2026,202,CleanPro Services,Carpet Cleaning,,125.00,10070.00
-01/30/2026,,City Water,Water Bill - Common Areas,,95.00,9975.00
-01/31/2026,,Snow Removal Inc,Snow Removal - January,,150.00,9825.00
+01/30/2026,,City Water,Water Bill,,95.00,9975.00
+01/31/2026,,Snow Removal Inc,Snow Removal,,150.00,9825.00
